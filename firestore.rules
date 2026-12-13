@@ -1,0 +1,32 @@
+rules_version = '2';
+// Browsers only read, and only what the person's role allows. Every write goes through the server
+// (functions/), which checks the sign-in, the role and the business rules first. Customers read nothing.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function me() { return get(/databases/$(database)/documents/users/$(request.auth.uid)).data; }
+    function staff() { return request.auth != null && exists(/databases/$(database)/documents/users/$(request.auth.uid)) && me().active != false; }
+    function role() { return me().role; }
+    function any(roles) { return staff() && role() in roles; }
+
+    match /products/{id}       { allow read: if staff(); }
+    match /settings/{id}       { allow read: if staff(); }
+    match /batches/{id}        { allow read: if any(['owner', 'manager', 'stock', 'sales']); }
+    match /batchCosts/{id}     { allow read: if any(['owner', 'manager']); }
+    match /stockMovements/{id} { allow read: if any(['owner', 'manager', 'stock']); }
+    match /reservations/{id}   { allow read: if any(['owner', 'manager', 'stock']); }
+    match /orders/{id}         { allow read: if any(['owner', 'manager', 'sales', 'stock']); }
+    match /returns/{id}        { allow read: if any(['owner', 'manager', 'sales']); }
+    match /registers/{id}      { allow read: if any(['owner', 'manager', 'sales']); }
+    match /customers/{id}      { allow read: if any(['owner', 'manager', 'sales', 'marketing']); }
+    match /creditLedger/{id}   { allow read: if any(['owner', 'manager', 'sales']); }
+    match /consents/{id}       { allow read: if any(['owner', 'manager', 'marketing']); }
+    match /expenses/{id}       { allow read: if any(['owner', 'manager']); }
+    match /dailyTotals/{id}    { allow read: if any(['owner', 'manager', 'marketing']); }
+    match /auditLog/{id}       { allow read: if any(['owner', 'manager']); }
+    match /notifications/{id}  { allow read: if staff() && role() in resource.data.roles; }
+    match /users/{uid}         { allow read: if staff() && (request.auth.uid == uid || role() in ['owner', 'manager']); }
+
+    // counters, Stripe records and anything else: server only
+    match /{document=**} { allow write: if false; }
+  }
+}

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1C1917">
+<title>Sign in · UBANI Business Suite</title>
+<link rel="stylesheet" href="assets/ubani.css?v=31">
+<style>
+body{margin:0}
+
+body{margin:0}
+.nv{box-sizing:border-box;width:264px;min-height:100dvh;height:100%;background:var(--nav);border-right:1px solid var(--nav-line);color:var(--nav-ink);font-family:Inter,system-ui,sans-serif;padding:16px 12px;display:flex;flex-direction:column;gap:16px;transition:width 200ms cubic-bezier(.23,1,.32,1)}
+.nv a,.nv button{transition:background-color 160ms ease,color 160ms ease,transform 140ms cubic-bezier(.23,1,.32,1)}
+.nv a:active,.nv button:active{transform:scale(.98)}
+@media (hover:hover) and (pointer:fine){.nv-i:hover,.nv-c:hover,.nv-b:hover{background:var(--nav-hover);color:var(--nav-ink)}}
+.nv :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.nv-i{display:flex;align-items:center;gap:12px;min-height:36px;padding:0 12px;border-radius:8px;font-size:14px;font-weight:500;text-decoration:none;box-sizing:border-box;color:var(--nav-muted)}
+.nv-i[aria-current=page]{background:var(--nav-active);color:var(--nav-ink);box-shadow:inset 2px 0 0 var(--accent)}
+.nv-i[aria-disabled=true]{color:#8A847E}
+.nv-dot,.nv-short,.nv-m{display:none}
+@media (min-width:761px){.shell-nav{position:sticky;top:0;align-self:flex-start;height:100dvh;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}.shell-nav .nv{min-height:100%}}
+@media (pointer:coarse){.nv-i{min-height:44px}}
+.nv-i:link,.nv-i:visited{color:var(--nav-muted)}
+@media (hover:hover) and (pointer:fine){.nv-i:link:hover,.nv-i:visited:hover{color:var(--nav-ink)}}
+.nv-i[aria-current=page]:link,.nv-i[aria-current=page]:visited{color:var(--nav-ink)}
+.nv-i[aria-disabled=true]:link,.nv-i[aria-disabled=true]:visited{color:#8A847E}
+.nv[data-rail=true]{width:76px}
+.nv[data-rail=true] .nv-wide{display:none !important}
+.nv[data-rail=true] .nv-short{display:block}
+.nv[data-rail=true] .nv-dot{display:block}
+.nv[data-rail=true] .nv-i,.nv[data-rail=true] .nv-row{justify-content:center;padding:0}
+@media (min-width:761px) and (max-width:1024px){.nv:not([data-force=true]){width:76px}.nv:not([data-force=true]) .nv-wide{display:none !important}.nv:not([data-force=true]) .nv-short,.nv:not([data-force=true]) .nv-dot{display:block}.nv:not([data-force=true]) .nv-i,.nv:not([data-force=true]) .nv-row{justify-content:center;padding:0}}
+@media (max-width:760px){.nv{width:100% !important;min-height:0;height:auto;padding:8px 16px;background:rgba(28,25,23,.9);-webkit-backdrop-filter:saturate(1.4) blur(16px);backdrop-filter:saturate(1.4) blur(16px);padding-top:max(8px,env(safe-area-inset-top));gap:12px;border-right:0;border-bottom:1px solid var(--nav-line)}.nv .nv-wide{display:revert}.nv .nv-short,.nv .nv-dot,.nv-col{display:none !important}.nv-m{display:flex}.nv[data-open=false] .nv-body{display:none !important}.nv-i{min-height:48px}}
+
+.nv-mbar{display:none}
+@media (max-width:760px){
+.nv-row{display:none !important}
+.nv{padding:0 !important;gap:0 !important}
+.nv-mbar{display:flex;align-items:center;justify-content:space-between;gap:8px;height:56px;padding:0 8px 0 16px;box-sizing:content-box;padding-top:env(safe-area-inset-top)}
+.nv-brand{display:flex;align-items:baseline;gap:12px;min-width:0;text-decoration:none;color:var(--nav-ink)}
+.nv-word{font-family:'Cormorant Garamond',Georgia,serif;font-size:21px;font-weight:600;letter-spacing:.2em;line-height:1}
+.nv-sub{font-size:12px;font-weight:500;color:var(--nav-muted);white-space:nowrap;padding-left:12px;border-left:1px solid var(--nav-line)}
+.nv-acts{display:flex;align-items:center;gap:2px}
+.nv-badge{position:absolute;top:7px;right:6px;min-width:16px;height:16px;padding:0 4px;box-sizing:border-box;border-radius:8px;background:var(--accent);color:#fff;font-size:10px;font-weight:600;line-height:16px;text-align:center;box-shadow:0 0 0 2px var(--nav)}
+.nv-menu[aria-expanded=true]{background:var(--nav-hover) !important}
+.nv[data-open=true] .nv-body::-webkit-scrollbar{display:none}
+.nv[data-open=true] .nv-body{scrollbar-width:none;padding:8px 12px 24px;max-height:calc(100dvh - 57px - env(safe-area-inset-top));overflow-y:auto;overscroll-behavior:contain;border-top:1px solid var(--nav-line)}
+}
+@media (max-width:360px){.nv-sub{display:none}}
+
+</style>
+<link rel="stylesheet" href="assets/site.css?v=31">
+<link rel="stylesheet" href="assets/suite.css?v=31">
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body data-page="signin" data-file="SignIn.html">
+<div id="dc-root"><div class="sc-host"><div class="app" data-theme="light">
+  <main class="main signin" id="main" data-module="signin" aria-busy="true"><div class="loading"><span class="spin" aria-hidden="true"></span>Loading…</div></main>
+</div></div></div>
+<div id="pop-root"></div><div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<script src="assets/config.js?v=31"></script>
+<script src="assets/rules.js?v=31"></script>
+<script src="assets/memory-db.js?v=31"></script>
+<script src="assets/shell.js?v=31"></script>
+<script src="assets/suite-core.js?v=31"></script>
+<script src="assets/suite-sales.js?v=31"></script>
+<script src="assets/suite-ops.js?v=31"></script>
+<script src="assets/suite-admin.js?v=31"></script>
+</body>
+</html>

@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1C1917">
+<title>Settings · UBANI Business Suite</title>
+<link rel="stylesheet" href="assets/ubani.css?v=31">
+<style>
+body{margin:0}
+
+body{margin:0}
+.nv{box-sizing:border-box;width:264px;min-height:100dvh;height:100%;background:var(--nav);border-right:1px solid var(--nav-line);color:var(--nav-ink);font-family:Inter,system-ui,sans-serif;padding:16px 12px;display:flex;flex-direction:column;gap:16px;transition:width 200ms cubic-bezier(.23,1,.32,1)}
+.nv a,.nv button{transition:background-color 160ms ease,color 160ms ease,transform 140ms cubic-bezier(.23,1,.32,1)}
+.nv a:active,.nv button:active{transform:scale(.98)}
+@media (hover:hover) and (pointer:fine){.nv-i:hover,.nv-c:hover,.nv-b:hover{background:var(--nav-hover);color:var(--nav-ink)}}
+.nv :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.nv-i{display:flex;align-items:center;gap:12px;min-height:36px;padding:0 12px;border-radius:8px;font-size:14px;font-weight:500;text-decoration:none;box-sizing:border-box;color:var(--nav-muted)}
+.nv-i[aria-current=page]{background:var(--nav-active);color:var(--nav-ink);box-shadow:inset 2px 0 0 var(--accent)}
+.nv-i[aria-disabled=true]{color:#8A847E}
+.nv-dot,.nv-short,.nv-m{display:none}
+@media (min-width:761px){.shell-nav{position:sticky;top:0;align-self:flex-start;height:100dvh;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}.shell-nav .nv{min-height:100%}}
+@media (pointer:coarse){.nv-i{min-height:44px}}
+.nv-i:link,.nv-i:visited{color:var(--nav-muted)}
+@media (hover:hover) and (pointer:fine){.nv-i:link:hover,.nv-i:visited:hover{color:var(--nav-ink)}}
+.nv-i[aria-current=page]:link,.nv-i[aria-current=page]:visited{color:var(--nav-ink)}
+.nv-i[aria-disabled=true]:link,.nv-i[aria-disabled=true]:visited{color:#8A847E}
+.nv[data-rail=true]{width:76px}
+.nv[data-rail=true] .nv-wide{display:none !important}
+.nv[data-rail=true] .nv-short{display:block}
+.nv[data-rail=true] .nv-dot{display:block}
+.nv[data-rail=true] .nv-i,.nv[data-rail=true] .nv-row{justify-content:center;padding:0}
+@media (min-width:761px) and (max-width:1024px){.nv:not([data-force=true]){width:76px}.nv:not([data-force=true]) .nv-wide{display:none !important}.nv:not([data-force=true]) .nv-short,.nv:not([data-force=true]) .nv-dot{display:block}.nv:not([data-force=true]) .nv-i,.nv:not([data-force=true]) .nv-row{justify-content:center;padding:0}}
+@media (max-width:760px){.nv{width:100% !important;min-height:0;height:auto;padding:8px 16px;background:rgba(28,25,23,.9);-webkit-backdrop-filter:saturate(1.4) blur(16px);backdrop-filter:saturate(1.4) blur(16px);padding-top:max(8px,env(safe-area-inset-top));gap:12px;border-right:0;border-bottom:1px solid var(--nav-line)}.nv .nv-wide{display:revert}.nv .nv-short,.nv .nv-dot,.nv-col{display:none !important}.nv-m{display:flex}.nv[data-open=false] .nv-body{display:none !important}.nv-i{min-height:48px}}
+
+.nv-mbar{display:none}
+@media (max-width:760px){
+.nv-row{display:none !important}
+.nv{padding:0 !important;gap:0 !important}
+.nv-mbar{display:flex;align-items:center;justify-content:space-between;gap:8px;height:56px;padding:0 8px 0 16px;box-sizing:content-box;padding-top:env(safe-area-inset-top)}
+.nv-brand{display:flex;align-items:baseline;gap:12px;min-width:0;text-decoration:none;color:var(--nav-ink)}
+.nv-word{font-family:'Cormorant Garamond',Georgia,serif;font-size:21px;font-weight:600;letter-spacing:.2em;line-height:1}
+.nv-sub{font-size:12px;font-weight:500;color:var(--nav-muted);white-space:nowrap;padding-left:12px;border-left:1px solid var(--nav-line)}
+.nv-acts{display:flex;align-items:center;gap:2px}
+.nv-badge{position:absolute;top:7px;right:6px;min-width:16px;height:16px;padding:0 4px;box-sizing:border-box;border-radius:8px;background:var(--accent);color:#fff;font-size:10px;font-weight:600;line-height:16px;text-align:center;box-shadow:0 0 0 2px var(--nav)}
+.nv-menu[aria-expanded=true]{background:var(--nav-hover) !important}
+.nv[data-open=true] .nv-body::-webkit-scrollbar{display:none}
+.nv[data-open=true] .nv-body{scrollbar-width:none;padding:8px 12px 24px;max-height:calc(100dvh - 57px - env(safe-area-inset-top));overflow-y:auto;overscroll-behavior:contain;border-top:1px solid var(--nav-line)}
+}
+@media (max-width:360px){.nv-sub{display:none}}
+
+</style>
+<link rel="stylesheet" href="assets/site.css?v=31">
+<link rel="stylesheet" href="assets/suite.css?v=31">
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body data-page="settings" data-file="Settings.html">
+<div id="dc-root"><div class="sc-host"><div class="app" data-theme="light">
+  <div class="shell-nav"><div class="sc-host"><nav class="nv" data-theme="light" data-open="false" data-rail="false" data-force="false" aria-label="UBANI Business Suite">
+  <div class="nv-mbar">
+    <a href="index.html" class="nv-brand" aria-label="UBANI Business Suite, overview"><span class="nv-word">UBANI</span><span class="nv-sub">Business Suite</span></a>
+    <div class="nv-acts">
+      <button class="nv-b" aria-label="Search" style="width: 44px; height: 44px; flex: 0 0 auto; border: 0px; border-radius: 12px; background: transparent; color: var(--nav-ink); cursor: pointer; display: flex; align-items: center; justify-content: center; position: relative; text-decoration: none;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg></button>
+      <a class="nv-b" href="Notifications.html" aria-label="Notifications" style="width: 44px; height: 44px; flex: 0 0 auto; border: 0px; border-radius: 12px; background: transparent; color: var(--nav-ink); cursor: pointer; display: flex; align-items: center; justify-content: center; position: relative; text-decoration: none;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg><span aria-hidden="true" class="nv-badge" data-count="notifications" hidden></span></a>
+      <button class="nv-b nv-menu" aria-label="Menu" aria-expanded="false" style="width: 44px; height: 44px; flex: 0 0 auto; border: 0px; border-radius: 12px; background: transparent; color: var(--nav-ink); cursor: pointer; display: flex; align-items: center; justify-content: center; position: relative; text-decoration: none;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></button>
+    </div>
+  </div>
+  <div class="nv-row" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0px 4px;">
+    <span class="nv-wide" style="flex: 1 1 0%; display: flex; flex-direction: column; line-height: 1.1;"><span style="font-family: &quot;Cormorant Garamond&quot;, Georgia, serif; font-size: 22px; font-weight: 600; letter-spacing: 0.18em; color: var(--nav-ink);">UBANI</span><span style="font-size: 12px; font-weight: 500; color: var(--nav-muted);">Business Suite</span></span>
+    <span class="nv-short" style="font-family: &quot;Cormorant Garamond&quot;, Georgia, serif; font-size: 14px; font-weight: 600; letter-spacing: 0.12em; color: var(--nav-ink);">UBANI</span>
+    <button class="nv-b nv-col nv-wide" aria-label="Collapse sidebar" style="width: 36px; height: 36px; flex: 0 0 auto; border: 0px; border-radius: 8px; background: transparent; color: var(--nav-muted); cursor: pointer; display: flex; align-items: center; justify-content: center;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h18v18H3zM9 3v18"></path></svg></button>
+    <button class="nv-b nv-m" aria-label="Menu" aria-expanded="false" style="width: 44px; height: 44px; margin-left: auto; border: 0px; border-radius: 8px; background: transparent; color: var(--nav-ink); cursor: pointer; align-items: center; justify-content: center;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></button>
+  </div>
+  <button class="nv-b nv-short nv-col" aria-label="Expand sidebar" style="width: 44px; height: 40px; margin: 0px auto; border: 0px; border-radius: 8px; background: transparent; color: var(--nav-muted); cursor: pointer;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h18v18H3zM9 3v18M13 9l3 3-3 3"></path></svg></button>
+
+  <div class="nv-body" style="display: flex; flex-direction: column; gap: 16px; flex: 1 1 0%;">
+    <div class="nv-wide" style="display: flex; flex-direction: column; gap: 8px;">
+      <label style="position: relative; display: flex; align-items: center;"><span class="sr">Search the suite</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A8A29E" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="position: absolute; left: 10px;"><path d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.3-4.3"></path></svg>
+        <input type="search" placeholder="Search" value="" style="width: 100%; height: 40px; box-sizing: border-box; padding: 0px 12px 0px 32px; border: 1px solid var(--nav-line); border-radius: 10px; background: var(--nav-hover); color: var(--nav-ink); font-style: inherit; font-variant: inherit; font-weight: inherit; font-stretch: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-size: 14px;">
+      </label>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 16px; flex: 1 1 0%;">
+      
+        <div style="display: flex; flex-direction: column; gap: 4px;">
+          <button class="nv-c nv-wide" aria-expanded="true" style="display: flex; align-items: center; gap: 8px; height: 28px; padding: 0px 12px; border: 0px; border-radius: 6px; background: transparent; color: var(--nav-muted); font-style: inherit; font-variant: inherit; font-stretch: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-size: 12px; font-weight: 500; cursor: pointer;">
+            <span style="flex: 1 1 0%; text-align: left;">Workspace</span>
+            
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="transition: transform 160ms; transform: rotate(0deg);"><path d="m6 9 6 6 6-6"></path></svg>
+          </button>
+          <span class="nv-short" aria-hidden="true" style="height: 1px; margin: 0px 12px 4px; background: var(--nav-line);"></span>
+          <div style="display: flex; flex-direction: column; gap: 2px;">
+            
+              <a class="nv-i" data-module="overview" href="index.html" aria-current="false" aria-disabled="false" aria-label="Overview" title="Overview">
+                <span style="position: relative; display: flex;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z"></path></svg></span>
+                <span class="nv-wide" style="flex: 1 1 0%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Overview</span>
+                
+                
+              </a>
+            
+              <a class="nv-i" data-module="notifications" href="Notifications.html" aria-current="false" aria-disabled="false" aria-label="Notifications" title="Notifications">
+                <span style="position: relative; display: flex;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg></span>
+                <span class="nv-wide" style="flex: 1 1 0%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Notifications</span>
+                
+                
+              </a>
+            
+          </div>
+        </div>
+      
+        <div style="display: flex; flex-direction: column; gap: 4px;">
+          <button class="nv-c nv-wide" aria-expanded="true" style="display: flex; align-items: center; gap: 8px; height: 28px; padding: 0px 12px; border: 0px; border-radius: 6px; background: transparent; color: var(--nav-muted); font-style: inherit; font-variant: inherit; font-stretch: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-size: 12px; font-weight: 500; cursor: pointer;">
+            <span style="flex: 1 1 0%; text-align: left;">Sales &amp; Commerce</span>
+            
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="transition: transform 160ms; transform: rotate(0deg);"><path d="m6 9 6 6 6-6"></path></svg>
+          </button>
+          <span class="nv-short" aria-hidden="true" style="height: 1px; margin: 0px 12px 4px; background: var(--nav-line);"></span>
+          <div style="display: flex; flex-direction: column; gap: 2px;">
+            
+              <a class="nv-i" data-module="pos" href="Pos.html" aria-current="false" aria-disabled="false" aria-label="Point of Sale" title="Point of Sale">
+                <span style="position: relative; display: flex;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M8 7v10M12 7v10M17 7v10"></path></svg></span>
+                <span class="nv-wide" style="flex: 1 1 0%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Point of Sale</span>
+                
+                
+              </a>
+            
+              <a class="nv-i" data-module="orders" href="Orders.html" aria-current="false" aria-disabled="false" aria-label="Orders" title="Orders">
+                <span style="position: relative; display: flex;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0"></path></svg></span>
+                <span class="nv-wide" style="flex: 1 1 0%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Orders</span>
+                
+                
+              </a>
+            
+              <a class="nv-i" data-module="availability" href="Availability.html" aria-current="false" aria-disabled="false" aria-label="Online store availability" title="Online store availability">
+                <span style="position: relative; display: flex;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg></span>
+                <span class="nv-wide" style="flex: 1 1 0%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Online store availability</span>
+                
+                
+              </a>
+            
+              <a class="nv-i" data-module="promotions" href="Promotions.html" aria-current="false" aria-disabled="false" aria-label="Promotions" title="Promotions">
+                <span style="position: relative; display: flex;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2ZM9 9h.01M15 15h.01M15 9l-6 6"></path></svg></span>
+                <span class="nv-wide" style="flex: 1 1 0%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Promotions</span>
+                
+                <span class="nv-wide" style="padding: 1px 8px; border: 1px solid var(--nav-line); border-radius: 6px; font-size: 11px; font-weight: 500; color: var(--nav-muted);">Stripe</span>
+              </a>
+            
+          </div>
+        </div>
+      
+        <div style="display: flex; flex-direction: column; gap: 4px;">
+          <button class="nv-c nv-wide" aria-expanded="true" style="display: flex; align-items: center; gap: 8px; height: 28px; padding: 0px 12px; border: 0px; border-radius: 6px; background: transparent; color: var(--nav-muted); font-style: inherit; font-variant: inherit; font-stretch: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-size: 12px; font-weight: 500; cursor: pointer;">
+            <span style="flex: 1 1 0%; text-align: left;">Customers (CRM)</span>
+            
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="transition: transform 160ms; transform: rotate(0deg);"><path d="m6 9 6 6 6-6"></path></svg>
+          </button>
+          <span class="nv-short" aria-hidden="true" style="height: 1px; margin: 0px 12px 4px; background: var(--nav-line);"></span>
+          <div style="display: flex; flex-direction: column; gap: 2px;">
+            
+              <a class="nv-i" data-module="customers" href="Customers.html" aria-current="false" aria-disabled="false" aria-label="Customers" title="Customers">
+                <span style="position: relative; display: flex;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"></path></svg></span>
+                <span class="nv-wide" style="flex: 1 1 0%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Customers</span>
+                
+                
+              </a>
+            
+              <a class="nv-i" data-module="marketing" href="Email.html" aria-current="false" aria-disabled="false" aria-label="Marketing" title="Marketing">
+                <span style="position: relative; display: flex;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3zM11.6 16.8a3 3 0 1 1-5.8-1.6"></path></svg></span>
+                <span class="nv-wide" style="flex: 1 1 0%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Marketing</span>
+                
+                
+              </a>
+            
+          </div>
+        </div>
+      
+        <div style="display: flex; flex-direction: column; gap: 4px;">
+          <button class="nv-c nv-wide" aria-expanded="true" style="display: flex; align-items: center; gap: 8px; height: 28px; padding: 0px 12px; border: 0px; border-radius: 6px; background: transparent; color: var(--nav-muted); font-style: inherit; font-variant: inherit; font-stretch: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-size: 12px; font-weight: 500; cursor: pointer;">
+            <span style="flex: 1 1 0%; text-align: left;">Operations (ERP)</span>
+            
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="transition: transform 160ms; transform: rotate(0deg);"><path d="m6 9 6 6 6-6"></path></svg>
+          </button>
+          <span class="nv-short" aria-hidden="true" style="height: 1px; margin: 0px 12px 4px; background: var(--nav-line);"></span>
+          <div style="display: flex; flex-direction: column; gap: 2px;">
+            
+              <a class="nv-i" data-module="products" href="Product.html" aria-current="false" aria-disabled="false" aria-label="Products" title="Products">
+                <span style="position: relative; display: flex;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.6 2.6A2 2 0 0 0 11.2 2H4a2 2 0 0 0-2 2v7.2a2 2 0 0 0 .6 1.4l8.7 8.7a2.4 2.4 0 0 0 3.4 0l6.6-6.6a2.4 2.4 0 0 0 0-3.4zM7.5 7.5h.01"></path></svg></span>
+                <span class="nv-wide" style="flex: 1 1 0%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Products</span>
+                
+                
+              </a>
+            
+              <a class="nv-i" data-module="inventory" href="Inventory.html" aria-current="false" aria-disabled="false" aria-label="Inventory" title="Inventory">
+                <span style="position: relative; display: flex;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 21.7a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7zM12 22V12M3.3 7 12 12l8.7-5M7.5 4.3l9 5.1"></path></svg></span>
+                <span class="nv-wide" style="flex: 1 1 0%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Inventory</span>
+                
+                
+              </a>
+            
+              <a class="nv-i" data-module="fulfilment" href="Fulfil.html" aria-current="false" aria-disabled="false" aria-label="Fulfilment" title="Fulfilment">
+                <span style="position: relative; display: flex;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2M15 18H9M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14M7 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM17 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"></path></svg></span>
+                <span class="nv-wide" style="flex: 1 1 0%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Fulfilment</span>
+                
+                
+              </a>
+            
+          </div>
+        </div>
+      
+        <div style="display: flex; flex-direction: column; gap: 4px;">
+          <button class="nv-c nv-wide" aria-expanded="true" style="display: flex; align-items: center; gap: 8px; height: 28px; padding: 0px 12px; border: 0px; border-radius: 6px; background: transparent; color: var(--nav-muted); font-style: inherit; font-variant: inherit; font-stretch: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-size: 12px; font-weight: 500; cursor: pointer;">
+            <span style="flex: 1 1 0%; text-align: left;">Finance &amp; Analytics</span>
+            
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="transition: transform 160ms; transform: rotate(0deg);"><path d="m6 9 6 6 6-6"></path></svg>
+          </button>
+          <span class="nv-short" aria-hidden="true" style="height: 1px; margin: 0px 12px 4px; background: var(--nav-line);"></span>
+          <div style="display: flex; flex-direction: column; gap: 2px;">
+            
+              <a class="nv-i" data-module="finance" href="Money.html" aria-current="false" aria-disabled="false" aria-label="Finance" title="Finance">
+                <span style="position: relative; display: flex;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path></svg></span>
+                <span class="nv-wide" style="flex: 1 1 0%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Finance</span>
+                
+                
+              </a>
+            
+              <a class="nv-i" data-module="reports" href="Reports.html" aria-current="false" aria-disabled="false" aria-label="Reports" title="Reports">
+                <span style="position: relative; display: flex;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M18 17V9M13 17V5M8 17v-3"></path></svg></span>
+                <span class="nv-wide" style="flex: 1 1 0%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Reports</span>
+                
+                
+              </a>
+            
+          </div>
+        </div>
+      
+        <div style="display: flex; flex-direction: column; gap: 4px;">
+          <button class="nv-c nv-wide" aria-expanded="true" style="display: flex; align-items: center; gap: 8px; height: 28px; padding: 0px 12px; border: 0px; border-radius: 6px; background: transparent; color: var(--nav-muted); font-style: inherit; font-variant: inherit; font-stretch: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-size: 12px; font-weight: 500; cursor: pointer;">
+            <span style="flex: 1 1 0%; text-align: left;">Administration</span>
+            
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="transition: transform 160ms; transform: rotate(0deg);"><path d="m6 9 6 6 6-6"></path></svg>
+          </button>
+          <span class="nv-short" aria-hidden="true" style="height: 1px; margin: 0px 12px 4px; background: var(--nav-line);"></span>
+          <div style="display: flex; flex-direction: column; gap: 2px;">
+            
+              <a class="nv-i" data-module="team" href="Team.html" aria-current="false" aria-disabled="false" aria-label="Team management" title="Team management">
+                <span style="position: relative; display: flex;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 21a8 8 0 0 0-16 0M10 13a5 5 0 1 0 0-10 5 5 0 0 0 0 10M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3"></path></svg></span>
+                <span class="nv-wide" style="flex: 1 1 0%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Team management</span>
+                
+                
+              </a>
+            
+              <a class="nv-i" data-module="roles" href="Roles.html" aria-current="false" aria-disabled="false" aria-label="Roles &amp; permissions" title="Roles &amp; permissions">
+                <span style="position: relative; display: flex;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1zM9 12l2 2 4-4"></path></svg></span>
+                <span class="nv-wide" style="flex: 1 1 0%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Roles &amp; permissions</span>
+                
+                
+              </a>
+            
+              <a class="nv-i" data-module="audit" href="Audit.html" aria-current="false" aria-disabled="false" aria-label="Audit logs" title="Audit logs">
+                <span style="position: relative; display: flex;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8M3 3v5h5M12 7v5l4 2"></path></svg></span>
+                <span class="nv-wide" style="flex: 1 1 0%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Audit logs</span>
+                
+                
+              </a>
+            
+              <a class="nv-i" data-module="integrations" href="Integrations.html" aria-current="false" aria-disabled="false" aria-label="Integrations" title="Integrations">
+                <span style="position: relative; display: flex;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22v-5M9 8V2M15 8V2M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"></path></svg></span>
+                <span class="nv-wide" style="flex: 1 1 0%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Integrations</span>
+                
+                
+              </a>
+            
+              <a class="nv-i" data-module="settings" href="Settings.html" aria-current="page" aria-disabled="false" aria-label="Settings" title="Settings">
+                <span style="position: relative; display: flex;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"></path></svg></span>
+                <span class="nv-wide" style="flex: 1 1 0%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Settings</span>
+                
+                
+              </a>
+            
+          </div>
+        </div>
+      
+        <div style="display: flex; flex-direction: column; gap: 4px;">
+          <button class="nv-c nv-wide" aria-expanded="true" style="display: flex; align-items: center; gap: 8px; height: 28px; padding: 0px 12px; border: 0px; border-radius: 6px; background: transparent; color: var(--nav-muted); font-style: inherit; font-variant: inherit; font-stretch: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-size: 12px; font-weight: 500; cursor: pointer;">
+            <span style="flex: 1 1 0%; text-align: left;">Coming soon</span>
+            
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="transition: transform 160ms; transform: rotate(0deg);"><path d="m6 9 6 6 6-6"></path></svg>
+          </button>
+          <span class="nv-short" aria-hidden="true" style="height: 1px; margin: 0px 12px 4px; background: var(--nav-line);"></span>
+          <div style="display: flex; flex-direction: column; gap: 2px;">
+            
+              <a class="nv-i" href="Modules.html" aria-current="false" aria-disabled="true" aria-label="Leads, coming later" title="Leads (coming later)">
+                <span style="position: relative; display: flex;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M19 8v6M22 11h-6"></path></svg></span>
+                <span class="nv-wide" style="flex: 1 1 0%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Leads</span>
+                
+                <span class="nv-wide" style="padding: 1px 8px; border: 1px solid var(--nav-line); border-radius: 6px; font-size: 11px; font-weight: 500; color: var(--nav-muted);">Soon</span>
+              </a>
+            
+              <a class="nv-i" href="Modules.html" aria-current="false" aria-disabled="true" aria-label="Loyalty &amp; rewards, coming later" title="Loyalty &amp; rewards (coming later)">
+                <span style="position: relative; display: flex;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v10H4V12M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path></svg></span>
+                <span class="nv-wide" style="flex: 1 1 0%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Loyalty &amp; rewards</span>
+                
+                <span class="nv-wide" style="padding: 1px 8px; border: 1px solid var(--nav-line); border-radius: 6px; font-size: 11px; font-weight: 500; color: var(--nav-muted);">Soon</span>
+              </a>
+            
+              <a class="nv-i" href="Modules.html" aria-current="false" aria-disabled="true" aria-label="Customer support, coming later" title="Customer support (coming later)">
+                <span style="position: relative; display: flex;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5a9 9 0 0 1 18 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"></path></svg></span>
+                <span class="nv-wide" style="flex: 1 1 0%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Customer support</span>
+                
+                <span class="nv-wide" style="padding: 1px 8px; border: 1px solid var(--nav-line); border-radius: 6px; font-size: 11px; font-weight: 500; color: var(--nav-muted);">Soon</span>
+              </a>
+            
+              <a class="nv-i" href="Modules.html" aria-current="false" aria-disabled="true" aria-label="Warehouses, coming later" title="Warehouses (coming later)">
+                <span style="position: relative; display: flex;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 8.35V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8.35A2 2 0 0 1 3.26 6.5l8-3.2a2 2 0 0 1 1.48 0l8 3.2A2 2 0 0 1 22 8.35ZM6 18h12M6 14h12M6 22V10h12v12"></path></svg></span>
+                <span class="nv-wide" style="flex: 1 1 0%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Warehouses</span>
+                
+                <span class="nv-wide" style="padding: 1px 8px; border: 1px solid var(--nav-line); border-radius: 6px; font-size: 11px; font-weight: 500; color: var(--nav-muted);">Soon</span>
+              </a>
+            
+              <a class="nv-i" href="Modules.html" aria-current="false" aria-disabled="true" aria-label="Suppliers, coming later" title="Suppliers (coming later)">
+                <span style="position: relative; display: flex;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18ZM6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2M10 6h4M10 10h4M10 14h4M10 18h4"></path></svg></span>
+                <span class="nv-wide" style="flex: 1 1 0%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Suppliers</span>
+                
+                <span class="nv-wide" style="padding: 1px 8px; border: 1px solid var(--nav-line); border-radius: 6px; font-size: 11px; font-weight: 500; color: var(--nav-muted);">Soon</span>
+              </a>
+            
+              <a class="nv-i" href="Modules.html" aria-current="false" aria-disabled="true" aria-label="Purchase orders, coming later" title="Purchase orders (coming later)">
+                <span style="position: relative; display: flex;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2h8v4H8zM16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M12 11h4M12 16h4M8 11h.01M8 16h.01"></path></svg></span>
+                <span class="nv-wide" style="flex: 1 1 0%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Purchase orders</span>
+                
+                <span class="nv-wide" style="padding: 1px 8px; border: 1px solid var(--nav-line); border-radius: 6px; font-size: 11px; font-weight: 500; color: var(--nav-muted);">Soon</span>
+              </a>
+            
+              <a class="nv-i" href="Modules.html" aria-current="false" aria-disabled="true" aria-label="Invoices, coming later" title="Invoices (coming later)">
+                <span style="position: relative; display: flex;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7zM14 2v4a2 2 0 0 0 2 2h4M10 9H8M16 13H8M16 17H8"></path></svg></span>
+                <span class="nv-wide" style="flex: 1 1 0%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Invoices</span>
+                
+                <span class="nv-wide" style="padding: 1px 8px; border: 1px solid var(--nav-line); border-radius: 6px; font-size: 11px; font-weight: 500; color: var(--nav-muted);">Soon</span>
+              </a>
+            
+          </div>
+        </div>
+      
+      
+    </div>
+
+    <div style="border-top: 1px solid var(--nav-line); padding-top: 12px; display: flex; flex-direction: column; gap: 8px;">
+      <button class="nv-b nv-i nv-row" aria-label="Switch to dark mode" style="border: 0px; background: transparent; font: inherit; cursor: pointer; width: 100%;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg><span class="nv-wide">Dark mode</span></button>
+      <div class="nv-row" style="display: flex; align-items: center; gap: 12px; padding: 8px 4px 0px;">
+        <span aria-hidden="true" style="width: 32px; height: 32px; flex: 0 0 auto; border-radius: 16px; background: var(--nav-active); color: var(--accent-text); font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center;" data-me="initials">··</span>
+        <span class="nv-wide" style="flex: 1 1 0%; min-width: 0px; display: flex; flex-direction: column;"><b style="font-size: 13px; color: var(--nav-ink);" data-me="name">Signing in…</b><span style="font-size: 12px; color: var(--nav-muted);"><span data-me="role"></span></span></span>
+        <a class="nv-b nv-wide" href="SignIn.html" aria-label="Sign out" data-signout style="width: 44px; height: 44px; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: var(--nav-muted);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"></path></svg></a>
+      </div>
+    </div>
+  </div></nav></div></div>
+  <main class="main" id="main" data-module="settings" aria-busy="true"><div class="loading"><span class="spin" aria-hidden="true"></span>Loading settings…</div></main>
+</div></div></div>
+<div id="pop-root"></div><div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<script src="assets/config.js?v=31"></script>
+<script src="assets/rules.js?v=31"></script>
+<script src="assets/memory-db.js?v=31"></script>
+<script src="assets/shell.js?v=31"></script>
+<script src="assets/suite-core.js?v=31"></script>
+<script src="assets/suite-sales.js?v=31"></script>
+<script src="assets/suite-ops.js?v=31"></script>
+<script src="assets/suite-admin.js?v=31"></script>
+</body>
+</html>
