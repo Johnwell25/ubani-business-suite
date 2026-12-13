@@ -1,0 +1,7 @@
+{
+  "name": "ubani-suite-sdk-bundle",
+  "private": true,
+  "description": "Builds public/assets/firebase-sdk.js (Firebase Auth + Firestore + QR codes for two-step sign-in)",
+  "dependencies": { "firebase": "^11.0.0", "qrcode": "^1.5.4" },
+  "devDependencies": { "esbuild": "^0.24.0" }
+}
