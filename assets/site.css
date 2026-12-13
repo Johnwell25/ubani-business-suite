@@ -1,0 +1,5 @@
+/* Static-site glue: wrappers left by the design canvas take no layout space */
+#dc-root, .sc-host { display: contents; }
+html { background: var(--bg, #F7F5F0); }
+.pop-bg[hidden] { display: none !important; }
+.nv[data-open="true"] .nv-menu-open { display: inline; }
